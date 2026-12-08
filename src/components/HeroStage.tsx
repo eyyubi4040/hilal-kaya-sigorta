@@ -1,6 +1,6 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
   Car,
@@ -13,18 +13,70 @@ import {
   PhoneCall,
   Sparkles,
   Loader2,
+  Pause,
+  Play,
 } from "lucide-react";
 import { ASSETS, BRAND } from "../config/brand";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const DOCK_BRANCHES = [
-  { id: "Kasko", label: "Kasko", icon: ShieldCheck, detailPlaceholder: "Araç plaka veya model (Opsiyonel)" },
-  { id: "Trafik", label: "Trafik", icon: Car, detailPlaceholder: "Plaka örn: 40 HK 190 (Opsiyonel)" },
-  { id: "Konut & DASK", label: "Konut & DASK", icon: Home, detailPlaceholder: "İlçe / m² bilgisi (Opsiyonel)" },
-  { id: "Sağlık", label: "Sağlık", icon: HeartPulse, detailPlaceholder: "Kişi sayısı veya yaş (Opsiyonel)" },
-  { id: "İş Yeri", label: "İş Yeri", icon: Building2, detailPlaceholder: "Faaliyet alanı (Opsiyonel)" },
-  { id: "Tarım / TARSİM", label: "TARSİM", icon: Wheat, detailPlaceholder: "Ürün / Traktör bilgisi (Opsiyonel)" },
+  {
+    id: "Kasko",
+    label: "Kasko",
+    sceneLabel: "Kasko Güvencesi",
+    icon: ShieldCheck,
+    image: ASSETS.heroBackdrop,
+    objectPosition: "object-center",
+    detailPlaceholder: "Araç plaka veya model (Opsiyonel)",
+  },
+  {
+    id: "Trafik",
+    label: "Trafik",
+    sceneLabel: "Zorunlu Trafik",
+    icon: Car,
+    image: ASSETS.processStep3,
+    objectPosition: "object-center",
+    detailPlaceholder: "Plaka örn: 40 HK 190 (Opsiyonel)",
+  },
+  {
+    id: "Konut & DASK",
+    label: "Konut & DASK",
+    sceneLabel: "Konut & DASK",
+    icon: Home,
+    image: ASSETS.branchHome,
+    objectPosition: "object-[50%_42%]",
+    detailPlaceholder: "İlçe / m² bilgisi (Opsiyonel)",
+  },
+  {
+    id: "Sağlık",
+    label: "Sağlık",
+    sceneLabel: "Tamamlayıcı Sağlık",
+    icon: HeartPulse,
+    image: ASSETS.branchHealth,
+    objectPosition: "object-[50%_26%]",
+    detailPlaceholder: "Kişi sayısı veya yaş (Opsiyonel)",
+  },
+  {
+    id: "İş Yeri",
+    label: "İş Yeri",
+    sceneLabel: "İş Yeri & KOBİ",
+    icon: Building2,
+    image: ASSETS.branchBusiness,
+    objectPosition: "object-center",
+    detailPlaceholder: "Faaliyet alanı (Opsiyonel)",
+  },
+  {
+    id: "Tarım / TARSİM",
+    label: "TARSİM",
+    sceneLabel: "TARSİM Tarım",
+    icon: Wheat,
+    image: ASSETS.branchAgriculture,
+    objectPosition: "object-[50%_48%]",
+    detailPlaceholder: "Ürün / Traktör bilgisi (Opsiyonel)",
+  },
 ] as const;
+
+const SLIDE_INTERVAL_MS = 5500;
 
 export function HeroStage() {
   const containerRef = useRef<HTMLElement>(null);
@@ -34,9 +86,11 @@ export function HeroStage() {
   });
 
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.08]);
 
-  const [selectedBranch, setSelectedBranch] = useState<string>(DOCK_BRANCHES[0].id);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [formFocused, setFormFocused] = useState(false);
+
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [plateOrDetail, setPlateOrDetail] = useState("");
@@ -47,8 +101,24 @@ export function HeroStage() {
     null
   );
 
-  const activeBranchObj =
-    DOCK_BRANCHES.find((b) => b.id === selectedBranch) ?? DOCK_BRANCHES[0];
+  const activeBranchObj = DOCK_BRANCHES[activeIndex] ?? DOCK_BRANCHES[0];
+
+  // Auto-advance cinematic backdrop scenes every 5.5s (respects reduced motion, user pause & active form typing)
+  useEffect(() => {
+    if (userPaused || formFocused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % DOCK_BRANCHES.length);
+    }, SLIDE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [userPaused, formFocused]);
 
   async function handleQuickQuote(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -68,7 +138,7 @@ export function HeroStage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          branch: selectedBranch,
+          branch: activeBranchObj.id,
           fullName,
           phone,
           plateOrDetail,
@@ -90,7 +160,9 @@ export function HeroStage() {
         setPlateOrDetail("");
       }
     } catch {
-      setErrorMsg("Bağlantı hatası oluştu. Dilerseniz 0505 517 11 30 üzerinden hemen ulaşabilirsiniz.");
+      setErrorMsg(
+        "Bağlantı hatası oluştu. Dilerseniz 0505 517 11 30 üzerinden hemen ulaşabilirsiniz."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -102,25 +174,43 @@ export function HeroStage() {
       aria-label="Hilal Kaya Sigorta Ana Vitrin"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#090612] pt-28 pb-10 text-white sm:pt-32 sm:pb-12"
     >
-      {/* Full-bleed cinema twilight backdrop with smooth compositor parallax */}
+      {/* Full-bleed crossfading cinematic backdrop synchronized with insurance branches */}
       <motion.div
-        style={{ y: bgY, scale: bgScale }}
+        style={{ y: bgY }}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
       >
-        <img
-          src={ASSETS.heroBackdrop}
-          alt=""
-          width={1376}
-          height={768}
-          fetchPriority="high"
-          decoding="sync"
-          className="h-full w-full object-cover object-center opacity-75"
-        />
-        {/* Layered atmospheric obsidian & amethyst dusk grading */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090612]/90 via-[#090612]/52 to-[#090612]/96" />
+        <AnimatePresence mode="sync">
+          <motion.img
+            key={activeBranchObj.id}
+            src={activeBranchObj.image}
+            alt=""
+            width={1376}
+            height={768}
+            fetchPriority={activeIndex === 0 ? "high" : undefined}
+            decoding="async"
+            initial={{ opacity: 0, scale: 1.07 }}
+            animate={{ opacity: 0.72, scale: 1.01 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              opacity: { duration: 1.2, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: 6.2, ease: "easeOut" },
+            }}
+            className={`absolute inset-0 h-full w-full object-cover ${activeBranchObj.objectPosition}`}
+          />
+        </AnimatePresence>
+
+        {/* Preload remaining branch slides with low priority so crossfades never flash */}
+        <div className="sr-only" aria-hidden="true">
+          {DOCK_BRANCHES.slice(1).map((b) => (
+            <img key={b.id} src={b.image} alt="" fetchPriority="low" decoding="async" />
+          ))}
+        </div>
+
+        {/* Layered atmospheric obsidian & amethyst dusk grading for consistent AAA text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#090612]/90 via-[#090612]/58 to-[#090612]/96" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_18%,rgba(139,92,246,0.24),transparent_70%)]" />
-        <div className="architectural-grid absolute inset-0 opacity-60" />
+        <div className="architectural-grid absolute inset-0 opacity-55" />
       </motion.div>
 
       {/* Center Monumental Editorial Stage — ZERO side-by-side split box */}
@@ -154,7 +244,7 @@ export function HeroStage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-slate-300 sm:text-lg"
+          className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-slate-200 sm:text-lg"
         >
           Kırşehir merkezli <strong className="font-semibold text-white">Hilal Kaya Sigorta</strong>{" "}
           olarak kasko, trafik, konut, tamamlayıcı sağlık ve TARSİM poliçelerinizi onlarca
@@ -170,7 +260,7 @@ export function HeroStage() {
         >
           <Link
             to="/hizmetler"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/18 bg-white/[0.07] px-6 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-violet-400/50 hover:bg-white/12"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/18 bg-white/[0.08] px-6 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-violet-400/50 hover:bg-white/14"
           >
             <span>Tüm Sigorta Branşları</span>
             <ArrowRight className="h-4 w-4 text-violet-300" aria-hidden="true" />
@@ -192,16 +282,16 @@ export function HeroStage() {
         transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 mx-auto mt-10 w-full max-w-6xl px-4 sm:px-6 lg:px-8"
       >
-        <div className="overflow-hidden rounded-3xl border border-white/14 bg-[#120B22]/82 shadow-[0_28px_80px_rgba(0,0,0,0.65)] backdrop-blur-2xl">
-          {/* Top Branch Selector Ribbon */}
+        <div className="overflow-hidden rounded-3xl border border-white/14 bg-[#120B22]/84 shadow-[0_28px_80px_rgba(0,0,0,0.65)] backdrop-blur-2xl">
+          {/* Top Branch Selector Ribbon (Synced with Background Slideshow!) */}
           <div
             role="tablist"
             aria-label="Hızlı teklif sigorta branşı seçimi"
             className="flex items-center gap-1.5 overflow-x-auto border-b border-white/10 px-3 py-3 sm:px-5"
           >
-            {DOCK_BRANCHES.map((branch) => {
+            {DOCK_BRANCHES.map((branch, idx) => {
               const Icon = branch.icon;
-              const isSelected = selectedBranch === branch.id;
+              const isSelected = activeIndex === idx;
               return (
                 <button
                   key={branch.id}
@@ -209,10 +299,10 @@ export function HeroStage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => {
-                    setSelectedBranch(branch.id);
+                    setActiveIndex(idx);
                     setSuccessInfo(null);
                   }}
-                  className={`relative flex min-h-11 shrink-0 items-center gap-2 rounded-2xl px-4 text-sm font-semibold transition-colors ${
+                  className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-2xl px-4 text-sm font-semibold transition-colors ${
                     isSelected ? "text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"
                   }`}
                 >
@@ -228,10 +318,22 @@ export function HeroStage() {
                 </button>
               );
             })}
-            <span className="ml-auto hidden items-center gap-1.5 pr-2 text-xs font-medium text-violet-200/80 xl:inline-flex">
-              <Sparkles className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
-              <span>25+ şirketten anında kıyaslama</span>
-            </span>
+
+            <div className="ml-auto hidden items-center gap-3 pl-2 xl:flex">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-violet-200/85">
+                <Sparkles className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+                <span>25+ şirketten anında kıyaslama</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setUserPaused((p) => !p)}
+                title={userPaused ? "Arka plan geçişini oynat" : "Arka plan geçişini duraklat"}
+                aria-label={userPaused ? "Arka plan geçişini oynat" : "Arka plan geçişini duraklat"}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/14 bg-white/6 text-violet-200 transition-colors hover:bg-white/14 hover:text-white"
+              >
+                {userPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              </button>
+            </div>
           </div>
 
           {/* Inline Horizontal Form or Success Banner */}
@@ -243,13 +345,18 @@ export function HeroStage() {
                 className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 sm:flex-row sm:items-center"
               >
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400"
+                    aria-hidden="true"
+                  />
                   <div>
                     <p className="text-sm font-bold text-white">
                       Talebiniz Alındı • Takip No:{" "}
                       <span className="text-emerald-300">{successInfo.referenceCode}</span>
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-200 sm:text-sm">{successInfo.message}</p>
+                    <p className="mt-0.5 text-xs text-slate-200 sm:text-sm">
+                      {successInfo.message}
+                    </p>
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
@@ -274,13 +381,18 @@ export function HeroStage() {
             ) : (
               <form
                 onSubmit={handleQuickQuote}
+                onFocus={() => setFormFocused(true)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setFormFocused(false);
+                  }
+                }}
                 method="POST"
                 action="/api/teklif"
                 noValidate
                 aria-label="Hızlı sigorta teklif formu"
                 className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end"
               >
-                {/* Honeypot */}
                 <input
                   type="text"
                   name="website"
@@ -369,7 +481,7 @@ export function HeroStage() {
                     whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                    className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 px-5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(147,51,234,0.45)] transition-all hover:brightness-110 disabled:opacity-65"
+                    className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 px-5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(147,51,234,0.45)] transition-all hover:brightness-110 disabled:opacity-65"
                   >
                     {submitting ? (
                       <>
@@ -400,14 +512,17 @@ export function HeroStage() {
         </div>
 
         {/* Friction-reducer trust bar directly beneath the dock */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-400">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300/80">
           <span>SEDDK &amp; TOBB Yetkili Acente</span>
           <span aria-hidden="true" className="hidden text-white/20 sm:inline">•</span>
           <span>Kredi kartı gerekmez</span>
           <span aria-hidden="true" className="hidden text-white/20 sm:inline">•</span>
           <span>Ortalama 15 dakikada karşılaştırmalı teklif</span>
           <span aria-hidden="true" className="hidden text-white/20 sm:inline">•</span>
-          <Link to="/teklif-al" className="text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-white">
+          <Link
+            to="/teklif-al"
+            className="text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-white"
+          >
             Detaylı Teklif Sihirbazı →
           </Link>
         </div>
