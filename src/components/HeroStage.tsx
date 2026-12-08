@@ -25,8 +25,8 @@ const DOCK_BRANCHES = [
     label: "Kasko",
     sceneLabel: "Kasko Güvencesi",
     icon: ShieldCheck,
-    image: ASSETS.heroBackdrop,
-    objectPosition: "object-[50%_82%]",
+    image: ASSETS.branchAuto,
+    objectPosition: "object-[50%_58%] lg:object-[50%_62%]",
     detailPlaceholder: "Araç plaka veya model (Opsiyonel)",
   },
   {
@@ -35,7 +35,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "Zorunlu Trafik",
     icon: Car,
     image: ASSETS.processStep3,
-    objectPosition: "object-[50%_68%]",
+    objectPosition: "object-[46%_65%] lg:object-[50%_62%]",
     detailPlaceholder: "Plaka örn: 40 HK 190 (Opsiyonel)",
   },
   {
@@ -44,7 +44,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "Konut & DASK",
     icon: Home,
     image: ASSETS.branchHome,
-    objectPosition: "object-[50%_48%]",
+    objectPosition: "object-[50%_52%]",
     detailPlaceholder: "İlçe / m² bilgisi (Opsiyonel)",
   },
   {
@@ -53,7 +53,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "Tamamlayıcı Sağlık",
     icon: HeartPulse,
     image: ASSETS.branchHealth,
-    objectPosition: "object-[50%_26%]",
+    objectPosition: "object-[50%_38%]",
     detailPlaceholder: "Kişi sayısı veya yaş (Opsiyonel)",
   },
   {
@@ -62,7 +62,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "İş Yeri & KOBİ",
     icon: Building2,
     image: ASSETS.branchBusiness,
-    objectPosition: "object-[50%_46%]",
+    objectPosition: "object-[50%_50%]",
     detailPlaceholder: "Faaliyet alanı (Opsiyonel)",
   },
   {
@@ -71,7 +71,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "TARSİM Tarım",
     icon: Wheat,
     image: ASSETS.branchAgriculture,
-    objectPosition: "object-[50%_62%]",
+    objectPosition: "object-[50%_56%]",
     detailPlaceholder: "Ürün / Traktör bilgisi (Opsiyonel)",
   },
 ] as const;
@@ -174,11 +174,11 @@ export function HeroStage() {
       aria-label="Hilal Kaya Sigorta Ana Vitrin"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#090612] pt-28 pb-10 text-white sm:pt-32 sm:pb-12"
     >
-      {/* Full-bleed crossfading cinematic backdrop synchronized with insurance branches */}
+      {/* Upper-anchored cinematic backdrop stage: lifts subjects cleanly above bottom dock on desktop & mobile */}
       <motion.div
         style={{ y: bgY }}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[62svh] overflow-hidden sm:h-[74svh] lg:h-[82%]"
       >
         <AnimatePresence mode="sync">
           <motion.img
@@ -190,7 +190,7 @@ export function HeroStage() {
             fetchPriority={activeIndex === 0 ? "high" : undefined}
             decoding="async"
             initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 0.96, scale: 1.01 }}
+            animate={{ opacity: 0.78, scale: 1.01 }}
             exit={{ opacity: 0 }}
             transition={{
               opacity: { duration: 1.15, ease: [0.22, 1, 0.36, 1] },
@@ -207,9 +207,10 @@ export function HeroStage() {
           ))}
         </div>
 
-        {/* Light, balanced vignette: keeps photos crystal-clear while ensuring headline readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090612]/72 via-[#090612]/28 to-[#090612]/82" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_44%_at_50%_42%,rgba(9,6,18,0.48),transparent_72%)]" />
+        {/* Preserved moody obsidian & amethyst dusk veil seamlessly fading into #090612 above the dock */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#090612]/82 via-[#090612]/44 to-[#090612]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_22%,rgba(139,92,246,0.22),transparent_70%)]" />
+        <div className="architectural-grid absolute inset-0 opacity-50" />
       </motion.div>
 
       {/* Center Monumental Editorial Stage — ZERO side-by-side split box */}
