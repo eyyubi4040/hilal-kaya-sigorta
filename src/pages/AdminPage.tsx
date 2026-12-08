@@ -782,91 +782,48 @@ export function AdminPage() {
 
   function exportCsv() {
     const escapeCell = (val: string | undefined) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-
-    if (activeTab === "leads") {
-      const headers = [
-        "Takip No",
-        "Tür",
-        "Durum",
-        "Branş",
-        "Ad Soyad",
-        "Telefon",
-        "T.C. / Vergi No",
-        "Doğum Tarihi",
-        "Plaka",
-        "Ruhsat Seri",
-        "Şehir",
-        "Detay",
-        "Müşteri Notu",
-        "Acente Notu",
-        "Tarih",
-      ];
-      const rows = filteredLeads.map((l) =>
-        [
-          l.id,
-          l.type === "teklif" ? "Teklif" : "İletişim",
-          STATUS_META[l.status]?.label || l.status,
-          l.branch,
-          l.fullName,
-          l.phone,
-          l.tcKimlikNo,
-          formatYmdTR(l.birthDate),
-          l.plate,
-          l.licenseSerial,
-          l.city,
-          l.plateOrDetail,
-          l.notes,
-          l.adminNote,
-          formatDateTR(l.createdAt),
-        ]
-          .map(escapeCell)
-          .join(";")
-      );
-      const csv = "\uFEFF" + [headers.map(escapeCell).join(";"), ...rows].join("\n");
-      downloadBlob(csv, `hilal-kaya-talepler-${todayYmd()}.csv`);
-    } else {
-      const list = activeTab === "renewals" ? filteredRenewals.map((x) => x.policy) : filteredPortfolio;
-      const headers = [
-        "Poliçe Kodu",
-        "Ad Soyad",
-        "Telefon",
-        "T.C. / Vergi No",
-        "Doğum Tarihi",
-        "Plaka",
-        "Ruhsat Seri",
-        "Branş",
-        "Sigorta Şirketi",
-        "Poliçe No",
-        "Başlangıç",
-        "Bitiş / Yenileme",
-        "Kalan Gün",
-        "Prim",
-        "Not",
-      ];
-      const rows = list.map((p) =>
-        [
-          p.id,
-          p.fullName,
-          p.phone,
-          p.tcKimlikNo,
-          formatYmdTR(p.birthDate),
-          p.plate,
-          p.licenseSerial,
-          p.branch,
-          p.insurer,
-          p.policyNumber,
-          formatYmdTR(p.startDate),
-          formatYmdTR(p.endDate),
-          String(daysUntil(p.endDate)),
-          p.premium,
-          p.notes,
-        ]
-          .map(escapeCell)
-          .join(";")
-      );
-      const csv = "\uFEFF" + [headers.map(escapeCell).join(";"), ...rows].join("\n");
-      downloadBlob(csv, `hilal-kaya-policeler-${todayYmd()}.csv`);
-    }
+    const list = activeTab === "renewals" ? filteredRenewals.map((x) => x.policy) : policies;
+    const headers = [
+      "Poliçe Kodu",
+      "Ad Soyad",
+      "Telefon",
+      "T.C. / Vergi No",
+      "Doğum Tarihi",
+      "Plaka",
+      "Ruhsat Seri",
+      "Branş",
+      "Sigorta Şirketi",
+      "Poliçe No",
+      "Başlangıç",
+      "Bitiş / Yenileme",
+      "Kalan Gün",
+      "Prim",
+      "Not",
+    ];
+    const rows = list.map((p) => {
+      const showVehicle = isVehicleBranchName(p.branch);
+      return [
+        p.id,
+        p.fullName,
+        p.phone,
+        p.tcKimlikNo,
+        formatYmdTR(p.birthDate),
+        showVehicle ? p.plate : "",
+        showVehicle ? p.licenseSerial : "",
+        p.branch,
+        p.insurer,
+        p.policyNumber,
+        formatYmdTR(p.startDate),
+        formatYmdTR(p.endDate),
+        String(daysUntil(p.endDate)),
+        p.premium,
+        p.notes,
+      ]
+        .map(escapeCell)
+        .join(";");
+    });
+    const csv = "\uFEFF" + [headers.map(escapeCell).join(";"), ...rows].join("\n");
+    downloadBlob(csv, `hilal-kaya-policeler-${todayYmd()}.csv`);
   }
 
   function downloadBlob(content: string, filename: string) {
@@ -1245,12 +1202,11 @@ export function AdminPage() {
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-white/15 bg-white/8 px-3 text-xs font-semibold text-white hover:bg-white/15"
+              disabled={policies.length === 0}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-white/15 bg-white/8 px-3 text-xs font-semibold text-white hover:bg-white/15 disabled:opacity-40"
             >
               <Download className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">
-                {activeTab === "leads" ? "Talepleri İndir" : "Poliçeleri İndir"}
-              </span>
+              <span className="hidden md:inline">Poliçeleri İndir</span>
             </button>
 
             <Link
