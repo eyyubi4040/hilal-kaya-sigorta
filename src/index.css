@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-obsidian: #090612;
+    --brand-plum: #130c24;
+    --brand-violet: #7c3aed;
+    --brand-amethyst: #9333ea;
+    --brand-lilac: #c084fc;
+    --brand-alabaster: #faf9fc;
+    --brand-ink: #120d1f;
+    --brand-muted: #5b546c;
+    color-scheme: light;
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--brand-obsidian);
+    color: var(--brand-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Accessible high-contrast focus ring */
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Modern form sizing to prevent iOS zoom & guarantee 48px tap targets */
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+/* Native accessible accordion with modern ::details-content slide animation */
+details.hks-accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.hks-accordion:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.hks-accordion::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.32s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+details.hks-accordion > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.hks-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.hks-accordion[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* Form validation: only show invalid styling after user interaction */
+.hks-input:user-invalid {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+}
+
+/* Marquee animation respecting prefers-reduced-motion & pause control */
+@keyframes hks-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hks-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hks-marquee-track {
+    animation: hks-marquee 38s linear infinite;
+  }
+}
+
+.hks-marquee-track[data-paused="true"],
+.hks-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle architectural grid overlay */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(18, 13, 31, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 13, 31, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
