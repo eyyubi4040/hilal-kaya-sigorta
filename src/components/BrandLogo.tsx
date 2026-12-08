@@ -14,9 +14,15 @@ export function BrandLogo({
   const isDark = variant === "dark";
 
   const markSizes = {
-    sm: "h-9 w-9",
-    md: "h-11 w-11",
-    lg: "h-13 w-13",
+    sm: "h-11 w-11",
+    md: "h-13 w-13",
+    lg: "h-16 w-16",
+  };
+
+  const dividerHeights = {
+    sm: "h-8",
+    md: "h-9",
+    lg: "h-11",
   };
 
   const titleSizes = {
@@ -40,13 +46,21 @@ export function BrandLogo({
   const cleanTagline = BRAND.tagline.replace(/\.+$/, "");
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-3 select-none">
       <img
         src={ASSETS.logoMark}
         alt={`${BRAND.name} amblemi`}
         width={64}
         height={64}
-        className={`${markSizes[size]} shrink-0 object-contain drop-shadow-[0_4px_14px_rgba(147,51,234,0.38)]`}
+        className={`${markSizes[size]} shrink-0 object-contain drop-shadow-[0_4px_16px_rgba(147,51,234,0.42)]`}
+      />
+      <span
+        aria-hidden="true"
+        className={`w-px shrink-0 rounded-full ${dividerHeights[size]} ${
+          isDark
+            ? "bg-gradient-to-b from-transparent via-white/35 to-transparent"
+            : "bg-gradient-to-b from-transparent via-slate-400/60 to-transparent"
+        }`}
       />
       <span className="flex flex-col items-center justify-center">
         <span
