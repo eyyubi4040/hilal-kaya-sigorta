@@ -174,6 +174,12 @@ export function PolicyFormModal({ initial, onClose, onSaved }: PolicyFormModalPr
     }
   }
 
+  const isVehiclePolicy =
+    form.branch === "Zorunlu Trafik" ||
+    form.branch === "Kasko Sigortası" ||
+    form.branch === "Tarım / TARSİM";
+  const isHomePolicy = form.branch === "Konut & DASK";
+
   const title =
     form.mode === "renew"
       ? "Poliçeyi +1 Yıl Yenile"
@@ -375,7 +381,7 @@ export function PolicyFormModal({ initial, onClose, onSaved }: PolicyFormModalPr
             </div>
           </div>
 
-          {/* SBM Details: TC, BirthDate, Plate, License */}
+          {/* SBM Details: TC, BirthDate + Branch-specific Plate/License (only for vehicle/tractor) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="pol-tc" className="mb-1 block text-xs font-bold text-slate-700">
@@ -405,44 +411,57 @@ export function PolicyFormModal({ initial, onClose, onSaved }: PolicyFormModalPr
                 className="min-h-11 w-full rounded-xl border border-slate-300 bg-[#FAF9FC] px-3.5 text-sm text-[#120D1F] focus:border-violet-600 focus:bg-white"
               />
             </div>
-            <div>
-              <label htmlFor="pol-plate" className="mb-1 block text-xs font-bold text-slate-700">
-                Plaka
-              </label>
-              <input
-                id="pol-plate"
-                type="text"
-                value={form.plate}
-                onChange={(e) => setForm({ ...form, plate: e.target.value.toUpperCase() })}
-                placeholder="Örn. 40 DV 066"
-                className="min-h-11 w-full rounded-xl border border-slate-300 bg-[#FAF9FC] px-3.5 font-mono text-sm uppercase text-[#120D1F] focus:border-violet-600 focus:bg-white"
-              />
-            </div>
-            <div>
-              <label htmlFor="pol-license" className="mb-1 block text-xs font-bold text-slate-700">
-                Ruhsat Seri No
-              </label>
-              <input
-                id="pol-license"
-                type="text"
-                value={form.licenseSerial}
-                onChange={(e) => setForm({ ...form, licenseSerial: e.target.value.toUpperCase() })}
-                placeholder="Örn. AB12358"
-                className="min-h-11 w-full rounded-xl border border-slate-300 bg-[#FAF9FC] px-3.5 font-mono text-sm uppercase text-[#120D1F] focus:border-violet-600 focus:bg-white"
-              />
-            </div>
+            {isVehiclePolicy && (
+              <>
+                <div>
+                  <label htmlFor="pol-plate" className="mb-1 block text-xs font-bold text-slate-700">
+                    {form.branch === "Tarım / TARSİM" ? "Plaka (Traktör / Araç varsa)" : "Plaka"}
+                  </label>
+                  <input
+                    id="pol-plate"
+                    type="text"
+                    value={form.plate}
+                    onChange={(e) => setForm({ ...form, plate: e.target.value.toUpperCase() })}
+                    placeholder="Örn. 40 DV 066"
+                    className="min-h-11 w-full rounded-xl border border-slate-300 bg-[#FAF9FC] px-3.5 font-mono text-sm uppercase text-[#120D1F] focus:border-violet-600 focus:bg-white"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="pol-license"
+                    className="mb-1 block text-xs font-bold text-slate-700"
+                  >
+                    Ruhsat Seri No
+                  </label>
+                  <input
+                    id="pol-license"
+                    type="text"
+                    value={form.licenseSerial}
+                    onChange={(e) =>
+                      setForm({ ...form, licenseSerial: e.target.value.toUpperCase() })
+                    }
+                    placeholder="Örn. AB12358"
+                    className="min-h-11 w-full rounded-xl border border-slate-300 bg-[#FAF9FC] px-3.5 font-mono text-sm uppercase text-[#120D1F] focus:border-violet-600 focus:bg-white"
+                  />
+                </div>
+              </>
+            )}
           </div>
 
           <div>
             <label htmlFor="pol-notes" className="mb-1 block text-xs font-bold text-slate-700">
-              Poliçe / Müşteri Notu
+              {isHomePolicy ? "UAVT Adres Kodu / m² / Konut Notu" : "Poliçe / Müşteri Notu"}
             </label>
             <textarea
               id="pol-notes"
               rows={2}
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
-              placeholder="Örn. 6 taksit yapıldı, hasarsızlık %50, gelecek yıl kasko da sorulacak..."
+              placeholder={
+                isHomePolicy
+                  ? "Örn. UAVT Kodu, 135 m², 2018 yapımı, eşya teminatlı..."
+                  : "Örn. 6 taksit yapıldı, hasarsızlık %50, gelecek yıl ek teklif sorulacak..."
+              }
               className="w-full rounded-xl border border-slate-300 bg-[#FAF9FC] p-3 text-sm text-[#120D1F] focus:border-violet-600 focus:bg-white"
             />
           </div>
