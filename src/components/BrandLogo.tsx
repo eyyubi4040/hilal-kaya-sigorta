@@ -4,12 +4,14 @@ interface BrandLogoProps {
   variant?: "dark" | "light";
   size?: "sm" | "md" | "lg";
   showTagline?: boolean;
+  spinMark?: boolean;
 }
 
 export function BrandLogo({
   variant = "dark",
   size = "md",
   showTagline = true,
+  spinMark = false,
 }: BrandLogoProps) {
   const isDark = variant === "dark";
 
@@ -52,7 +54,9 @@ export function BrandLogo({
         alt={`${BRAND.name} amblemi`}
         width={64}
         height={64}
-        className={`${markSizes[size]} shrink-0 object-contain drop-shadow-[0_4px_16px_rgba(147,51,234,0.42)]`}
+        className={`${markSizes[size]} shrink-0 object-contain drop-shadow-[0_4px_16px_rgba(147,51,234,0.42)] ${
+          spinMark ? "hks-emblem-spin" : ""
+        }`}
       />
       <span
         aria-hidden="true"

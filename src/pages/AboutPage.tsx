@@ -75,7 +75,7 @@ export function AboutPage() {
 
           <div className="rounded-3xl bg-[#120B22] p-8 text-white shadow-xl lg:col-span-5">
             <Link to="/" aria-label="Hilal Kaya Sigorta Ana Sayfa" className="inline-block">
-              <BrandLogo variant="dark" size="lg" />
+              <BrandLogo variant="dark" size="lg" spinMark />
             </Link>
             <div className="mt-8 space-y-4 border-t border-white/10 pt-6 text-sm text-slate-300">
               <div className="flex items-start gap-3">

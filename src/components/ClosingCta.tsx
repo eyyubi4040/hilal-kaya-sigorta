@@ -23,7 +23,7 @@ export function ClosingCta() {
           height={64}
           loading="lazy"
           aria-hidden="true"
-          className="mx-auto h-16 w-16 object-contain drop-shadow-[0_8px_28px_rgba(147,51,234,0.55)]"
+          className="hks-emblem-spin mx-auto h-16 w-16 object-contain drop-shadow-[0_8px_28px_rgba(147,51,234,0.55)]"
         />
 
         <p className="mt-5 text-xs font-bold tracking-[0.18em] text-violet-300 uppercase">
