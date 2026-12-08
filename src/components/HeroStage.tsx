@@ -26,7 +26,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "Kasko Güvencesi",
     icon: ShieldCheck,
     image: ASSETS.heroBackdrop,
-    objectPosition: "object-center",
+    objectPosition: "object-[50%_82%]",
     detailPlaceholder: "Araç plaka veya model (Opsiyonel)",
   },
   {
@@ -35,7 +35,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "Zorunlu Trafik",
     icon: Car,
     image: ASSETS.processStep3,
-    objectPosition: "object-center",
+    objectPosition: "object-[50%_68%]",
     detailPlaceholder: "Plaka örn: 40 HK 190 (Opsiyonel)",
   },
   {
@@ -44,7 +44,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "Konut & DASK",
     icon: Home,
     image: ASSETS.branchHome,
-    objectPosition: "object-[50%_42%]",
+    objectPosition: "object-[50%_48%]",
     detailPlaceholder: "İlçe / m² bilgisi (Opsiyonel)",
   },
   {
@@ -62,7 +62,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "İş Yeri & KOBİ",
     icon: Building2,
     image: ASSETS.branchBusiness,
-    objectPosition: "object-center",
+    objectPosition: "object-[50%_46%]",
     detailPlaceholder: "Faaliyet alanı (Opsiyonel)",
   },
   {
@@ -71,7 +71,7 @@ const DOCK_BRANCHES = [
     sceneLabel: "TARSİM Tarım",
     icon: Wheat,
     image: ASSETS.branchAgriculture,
-    objectPosition: "object-[50%_48%]",
+    objectPosition: "object-[50%_62%]",
     detailPlaceholder: "Ürün / Traktör bilgisi (Opsiyonel)",
   },
 ] as const;
@@ -189,11 +189,11 @@ export function HeroStage() {
             height={768}
             fetchPriority={activeIndex === 0 ? "high" : undefined}
             decoding="async"
-            initial={{ opacity: 0, scale: 1.07 }}
-            animate={{ opacity: 0.72, scale: 1.01 }}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 0.96, scale: 1.01 }}
             exit={{ opacity: 0 }}
             transition={{
-              opacity: { duration: 1.2, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 1.15, ease: [0.22, 1, 0.36, 1] },
               scale: { duration: 6.2, ease: "easeOut" },
             }}
             className={`absolute inset-0 h-full w-full object-cover ${activeBranchObj.objectPosition}`}
@@ -207,10 +207,9 @@ export function HeroStage() {
           ))}
         </div>
 
-        {/* Layered atmospheric obsidian & amethyst dusk grading for consistent AAA text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090612]/90 via-[#090612]/58 to-[#090612]/96" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_18%,rgba(139,92,246,0.24),transparent_70%)]" />
-        <div className="architectural-grid absolute inset-0 opacity-55" />
+        {/* Light, balanced vignette: keeps photos crystal-clear while ensuring headline readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#090612]/72 via-[#090612]/28 to-[#090612]/82" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_44%_at_50%_42%,rgba(9,6,18,0.48),transparent_72%)]" />
       </motion.div>
 
       {/* Center Monumental Editorial Stage — ZERO side-by-side split box */}
@@ -219,7 +218,7 @@ export function HeroStage() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2.5 rounded-full border border-white/14 bg-white/[0.06] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-violet-200 uppercase backdrop-blur-md"
+          className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#090612]/55 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-violet-100 uppercase backdrop-blur-md"
         >
           <span className="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_12px_#a78bfa]" />
           <span>Kırşehir Merkez • 25+ Lider Sigorta Şirketi</span>
@@ -229,12 +228,12 @@ export function HeroStage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7 max-w-4xl text-balance text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl lg:text-[72px] lg:leading-[1.06]"
+          className="mt-6 max-w-4xl text-balance text-4xl font-extrabold tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(9,6,18,0.85)] sm:text-6xl lg:text-[72px] lg:leading-[1.06]"
         >
           Sadece Poliçe Değil,{" "}
           <span className="block sm:inline">
             Her An Yanınızda{" "}
-            <span className="font-serif-editorial bg-gradient-to-r from-[#E9D5FF] via-[#C084FC] to-[#9333EA] bg-clip-text font-normal italic tracking-normal text-transparent">
+            <span className="font-serif-editorial bg-gradient-to-r from-[#F3E8FF] via-[#D8B4FE] to-[#A855F7] bg-clip-text font-normal italic tracking-normal text-transparent">
               Sarsılmaz Güvence.
             </span>
           </span>
@@ -244,7 +243,7 @@ export function HeroStage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-slate-200 sm:text-lg"
+          className="mt-5 max-w-2xl text-pretty text-base font-medium leading-relaxed text-white/95 drop-shadow-[0_3px_16px_rgba(9,6,18,0.9)] sm:text-lg"
         >
           Kırşehir merkezli <strong className="font-semibold text-white">Hilal Kaya Sigorta</strong>{" "}
           olarak kasko, trafik, konut, tamamlayıcı sağlık ve TARSİM poliçelerinizi onlarca
