@@ -124,15 +124,6 @@ export function Footer() {
                   İletişim &amp; Ofis
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/admin"
-                  className="inline-flex items-center gap-1.5 text-violet-300/90 transition-colors hover:text-white"
-                >
-                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Yönetici Paneli</span>
-                </Link>
-              </li>
             </ul>
           </div>
 
