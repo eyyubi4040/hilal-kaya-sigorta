@@ -3,6 +3,7 @@ import { Lock, Mail, MapPin, PhoneCall } from "lucide-react";
 import { ASSETS, BRAND, INSURANCE_BRANCHES } from "../config/brand";
 import { BrandLogo } from "./BrandLogo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { InstagramIcon } from "./InstagramIcon";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -31,7 +32,7 @@ export function Footer() {
               sigorta şirketinin ürünlerini şeffaf biçimde karşılaştırır, hasar anında 7/24
               yanınızda oluruz.
             </p>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <a
                 href={BRAND.whatsappHref}
                 target="_blank"
@@ -39,14 +40,23 @@ export function Footer() {
                 className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#25D366]/35 bg-[#25D366]/12 px-4 text-xs font-semibold text-[#4ADE80] transition-colors hover:bg-[#25D366]/22"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                <span>WhatsApp Destek</span>
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={BRAND.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-fuchsia-400/35 bg-gradient-to-r from-fuchsia-500/15 via-pink-500/15 to-amber-500/15 px-4 text-xs font-semibold text-pink-200 transition-colors hover:from-fuchsia-500/25 hover:to-amber-500/25"
+              >
+                <InstagramIcon className="h-4 w-4 text-pink-300" />
+                <span>Instagram</span>
               </a>
               <a
                 href={BRAND.phoneHref}
                 className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 text-xs font-semibold text-white transition-colors hover:bg-white/10"
               >
                 <PhoneCall className="h-4 w-4 text-violet-400" aria-hidden="true" />
-                <span>Hemen Ara</span>
+                <span>Ara</span>
               </a>
             </div>
           </div>
@@ -153,6 +163,17 @@ export function Footer() {
                 <Mail className="h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
                 <a href={`mailto:${BRAND.email}`} className="hover:text-white">
                   {BRAND.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <InstagramIcon className="h-4 w-4 shrink-0 text-pink-400" />
+                <a
+                  href={BRAND.instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                >
+                  {BRAND.instagramHandle}
                 </a>
               </li>
             </ul>

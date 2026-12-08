@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { BRAND } from "../config/brand";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
+import { InstagramIcon } from "../components/InstagramIcon";
 
 const SUBJECTS = [
   "Yeni Poliçe Teklifi",
@@ -130,6 +131,20 @@ export function ContactPage() {
                     <p className="font-bold text-white">E-posta</p>
                     <a href={`mailto:${BRAND.email}`} className="mt-1 inline-block text-slate-300 hover:text-white">
                       {BRAND.email}
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3.5">
+                  <InstagramIcon className="mt-0.5 h-5 w-5 shrink-0 text-pink-400" />
+                  <div>
+                    <p className="font-bold text-white">Instagram</p>
+                    <a
+                      href={BRAND.instagramHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-block font-semibold text-pink-300 hover:text-white"
+                    >
+                      {BRAND.instagramHandle}
                     </a>
                   </div>
                 </li>

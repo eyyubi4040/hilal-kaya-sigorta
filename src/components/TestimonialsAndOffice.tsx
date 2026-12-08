@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Clock, MapPin, Navigation, PhoneCall, Quote, Star } from "lucide-react";
 import { BRAND, TESTIMONIALS } from "../config/brand";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { InstagramIcon } from "./InstagramIcon";
 
 export function TestimonialsAndOffice() {
   return (
@@ -123,6 +124,15 @@ export function TestimonialsAndOffice() {
                   {BRAND.phoneDisplay}
                 </a>
                 <p className="mt-1 text-sm text-slate-300">{BRAND.email}</p>
+                <a
+                  href={BRAND.instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-2 rounded-full border border-pink-400/30 bg-pink-500/12 px-3.5 py-1.5 text-xs font-semibold text-pink-200 transition-colors hover:bg-pink-500/20"
+                >
+                  <InstagramIcon className="h-3.5 w-3.5 text-pink-300" />
+                  <span>{BRAND.instagramHandle}</span>
+                </a>
               </div>
 
               <div className="mt-8 flex flex-col gap-3">

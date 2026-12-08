@@ -26,6 +26,8 @@ export const BRAND = {
     "https://wa.me/905055171130?text=Merhaba%2C%20Hilal%20Kaya%20Sigorta%20web%20sitesinden%20teklif%20almak%20istiyorum.",
   whatsappClaimHref:
     "https://wa.me/905055171130?text=Merhaba%2C%20acil%20hasar%20ve%20yol%20yard%C4%B1m%20deste%C4%9Fi%20i%C3%A7in%20ula%C5%9F%C4%B1yorum.",
+  instagramHref: "https://www.instagram.com/hilalkayasigorta/",
+  instagramHandle: "@hilalkayasigorta",
   email: "info@hilalkayasigorta.com",
   addressShort: "Medrese Mah., Atatürk Cad. No: 33/4, Merkez / Kırşehir 40100",
   addressFull:
