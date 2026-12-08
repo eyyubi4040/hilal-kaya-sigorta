@@ -16,23 +16,23 @@ export function BrandLogo({
   const markSizes = {
     sm: "h-9 w-9",
     md: "h-11 w-11",
-    lg: "h-14 w-14",
+    lg: "h-13 w-13",
   };
 
   const titleSizes = {
-    sm: "text-[14px] leading-[1.08]",
-    md: "text-[16px] leading-[1.05]",
-    lg: "text-[20px] leading-[1.05]",
+    sm: "text-[14px] sm:text-[15px] leading-none",
+    md: "text-[17px] leading-none",
+    lg: "text-[20px] leading-none",
   };
 
   const tagSizes = {
-    sm: "text-[10.5px]",
-    md: "text-[11.5px]",
-    lg: "text-[13px]",
+    sm: "text-[11px] leading-tight",
+    md: "text-[12px] leading-tight",
+    lg: "text-[13.5px] leading-tight",
   };
 
   return (
-    <span className="inline-flex items-center gap-3 select-none">
+    <span className="inline-flex items-center gap-2.5 select-none">
       <img
         src={ASSETS.logoMark}
         alt={`${BRAND.name} amblemi`}
@@ -40,24 +40,17 @@ export function BrandLogo({
         height={64}
         className={`${markSizes[size]} shrink-0 object-contain drop-shadow-[0_4px_14px_rgba(147,51,234,0.38)]`}
       />
-      <span className="flex flex-col">
+      <span className="flex flex-col justify-center">
         <span
-          className={`font-extrabold tracking-[0.04em] uppercase ${titleSizes[size]} ${
+          className={`whitespace-nowrap font-extrabold tracking-[0.04em] uppercase ${titleSizes[size]} ${
             isDark ? "text-white" : "text-[#120D1F]"
           }`}
         >
-          HİLAL KAYA
-        </span>
-        <span
-          className={`font-extrabold tracking-[0.08em] uppercase ${titleSizes[size]} ${
-            isDark ? "text-white/95" : "text-[#120D1F]"
-          }`}
-        >
-          SİGORTA
+          HİLAL KAYA SİGORTA
         </span>
         {showTagline && (
           <span
-            className={`mt-0.5 font-semibold tracking-tight ${tagSizes[size]} ${
+            className={`mt-1 font-semibold tracking-tight ${tagSizes[size]} ${
               isDark ? "text-[#C084FC]" : "text-[#7C3AED]"
             }`}
           >
