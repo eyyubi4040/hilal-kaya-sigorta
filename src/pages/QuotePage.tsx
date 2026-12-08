@@ -55,6 +55,19 @@ export function QuotePage() {
   const isHealthBranch = branch === "Tamamlayıcı Sağlık";
   const isHomeBranch = branch === "Konut & DASK";
 
+  // Sync branch whenever URL query param (?brans=...) changes (e.g. clicking footer branch links)
+  useEffect(() => {
+    const slug = searchParams.get("brans");
+    if (!slug) return;
+    const matched = QUOTE_OPTIONS.find((o) => o.slug === slug);
+    if (matched) {
+      setBranch(matched.label);
+      setStep(1);
+      setResult(null);
+      setErrorMsg(null);
+    }
+  }, [searchParams]);
+
   useEffect(() => {
     stepHeadingRef.current?.focus();
   }, [step]);

@@ -13,10 +13,17 @@ import { ContactPage } from "./pages/ContactPage";
 import { AdminPage } from "./pages/AdminPage";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash, key } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname]);
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [pathname, search, hash, key]);
   return null;
 }
 

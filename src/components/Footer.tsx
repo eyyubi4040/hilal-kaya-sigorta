@@ -71,7 +71,8 @@ export function Footer() {
                 <li key={branch.id}>
                   <Link
                     to={`/teklif-al?brans=${branch.slug}`}
-                    className="text-slate-400 transition-colors hover:text-violet-300"
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="inline-block cursor-pointer text-slate-400 transition-colors hover:text-violet-300"
                   >
                     {branch.title}
                   </Link>
@@ -86,44 +87,28 @@ export function Footer() {
               Kurumsal
             </h3>
             <ul className="mt-5 space-y-3 text-sm">
-              <li>
-                <Link
-                  to="/"
-                  onClick={() => {
-                    if (pathname === "/") {
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }
-                  }}
-                  className="text-slate-400 transition-colors hover:text-violet-300"
-                >
-                  Ana Sayfa
-                </Link>
-              </li>
-              <li>
-                <Link to="/hizmetler" className="text-slate-400 transition-colors hover:text-violet-300">
-                  Tüm Hizmetler
-                </Link>
-              </li>
-              <li>
-                <Link to="/teklif-al" className="text-slate-400 transition-colors hover:text-violet-300">
-                  Hızlı Teklif Al
-                </Link>
-              </li>
-              <li>
-                <Link to="/hasar-destek" className="text-slate-400 transition-colors hover:text-violet-300">
-                  7/24 Hasar Destek
-                </Link>
-              </li>
-              <li>
-                <Link to="/hakkimizda" className="text-slate-400 transition-colors hover:text-violet-300">
-                  Hakkımızda
-                </Link>
-              </li>
-              <li>
-                <Link to="/iletisim" className="text-slate-400 transition-colors hover:text-violet-300">
-                  İletişim &amp; Ofis
-                </Link>
-              </li>
+              {[
+                { label: "Ana Sayfa", to: "/" },
+                { label: "Tüm Hizmetler", to: "/hizmetler" },
+                { label: "Hızlı Teklif Al", to: "/teklif-al" },
+                { label: "7/24 Hasar Destek", to: "/hasar-destek" },
+                { label: "Hakkımızda", to: "/hakkimizda" },
+                { label: "İletişim & Ofis", to: "/iletisim" },
+              ].map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    onClick={() => {
+                      if (pathname === item.to) {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
+                    className="inline-block cursor-pointer text-slate-400 transition-colors hover:text-violet-300"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
