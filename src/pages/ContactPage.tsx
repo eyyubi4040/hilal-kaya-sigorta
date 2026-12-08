@@ -154,6 +154,7 @@ export function ContactPage() {
                     <p className="font-bold text-white">Çalışma Saatleri</p>
                     <p className="mt-1 text-slate-300">{BRAND.hours.weekdays}</p>
                     <p className="text-slate-300">{BRAND.hours.saturday}</p>
+                    <p className="text-slate-400">{BRAND.hours.sunday}</p>
                     <p className="mt-1 font-semibold text-violet-300">{BRAND.hours.emergency}</p>
                   </div>
                 </li>

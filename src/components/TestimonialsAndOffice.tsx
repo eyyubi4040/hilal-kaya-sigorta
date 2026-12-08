@@ -106,6 +106,7 @@ export function TestimonialsAndOffice() {
                   <dd className="mt-2 space-y-1 text-sm text-slate-200">
                     <p>{BRAND.hours.weekdays}</p>
                     <p>{BRAND.hours.saturday}</p>
+                    <p className="text-slate-400">{BRAND.hours.sunday}</p>
                     <p className="font-semibold text-violet-300">{BRAND.hours.emergency}</p>
                   </dd>
                 </div>

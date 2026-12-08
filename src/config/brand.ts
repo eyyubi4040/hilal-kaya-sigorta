@@ -35,8 +35,9 @@ export const BRAND = {
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Medrese+Mahallesi+Atat%C3%BCrk+Caddesi+33%2F4+Merkez+K%C4%B1r%C5%9Fehir+40100",
   hours: {
-    weekdays: "Pazartesi – Cuma: 08:30 – 18:30",
-    saturday: "Cumartesi: 09:30 – 15:00",
+    weekdays: "Pazartesi – Cuma: 08:00 – 18:00",
+    saturday: "Cumartesi: 09:00 – 17:00",
+    sunday: "Pazar: Kapalı",
     emergency: "7/24 Hasar & Yol Yardım Hattı Aktif",
   },
 } as const;
