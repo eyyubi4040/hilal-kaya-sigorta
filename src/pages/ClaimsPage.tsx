@@ -1,5 +1,5 @@
 import { AlertTriangle, Camera, FileText, PhoneCall, ShieldAlert, Truck } from "lucide-react";
-import { BRAND } from "../config/brand";
+import { ASSETS, BRAND } from "../config/brand";
 import { ClosingCta } from "../components/ClosingCta";
 import { WhatsAppIcon } from "../components/WhatsAppIcon";
 
@@ -29,15 +29,24 @@ const CLAIM_STEPS = [
 export function ClaimsPage() {
   return (
     <div className="bg-[#090612] text-white">
-      {/* Dark Hero Header */}
-      <section className="relative overflow-hidden pb-20 pt-32 sm:pt-36">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_15%,rgba(225,29,72,0.2),transparent_70%)]"
-        />
-        <div className="architectural-grid pointer-events-none absolute inset-0 opacity-50" />
+      {/* Dark Hero Header with Cinematic Night-Road Backdrop */}
+      <section className="relative overflow-hidden pb-24 pt-36 sm:pt-40">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <img
+            src={ASSETS.processStep3}
+            alt=""
+            width={1120}
+            height={625}
+            fetchPriority="high"
+            decoding="sync"
+            className="h-full w-full object-cover object-[50%_58%] opacity-70"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#090612]/88 via-[#090612]/55 to-[#090612]/95" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_20%,rgba(225,29,72,0.24),transparent_72%)]" />
+          <div className="architectural-grid absolute inset-0 opacity-45" />
+        </div>
 
-        <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2 rounded-full border border-rose-400/35 bg-rose-500/15 px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-rose-200 uppercase">
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
             7/24 Acil Hasar &amp; Yol Yardım
