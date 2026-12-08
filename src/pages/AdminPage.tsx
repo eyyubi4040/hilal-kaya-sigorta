@@ -194,8 +194,17 @@ function getRenewalBadge(days: number): { label: string; cls: string } {
   };
 }
 
+function isVehicleBranchName(branch?: string): boolean {
+  if (!branch) return false;
+  const b = branch.toLocaleLowerCase("tr");
+  return b.includes("trafik") || b.includes("kasko");
+}
+
 function buildRenewalWhatsAppUrl(policy: PolicyRecord, days: number): string {
-  const platePart = policy.plate ? `${policy.plate} plakalı aracınızın ` : "";
+  const platePart =
+    isVehicleBranchName(policy.branch) && policy.plate
+      ? `${policy.plate} plakalı aracınızın `
+      : "";
   const timingText =
     days < 0
       ? `bitiş tarihinin üzerinden ${Math.abs(days)} gün geçmiştir`
@@ -951,12 +960,16 @@ export function AdminPage() {
   // ─── HELPER FOR SBM COPY CHIPS ─────────────────────────────────────────────
   function renderSbmChips(item: {
     id: string;
+    branch?: string;
     tcKimlikNo?: string;
     birthDate?: string;
     plate?: string;
     licenseSerial?: string;
   }) {
-    if (!item.tcKimlikNo && !item.birthDate && !item.plate && !item.licenseSerial) return null;
+    const showVehicle = isVehicleBranchName(item.branch);
+    const plateVal = showVehicle ? item.plate : "";
+    const licenseVal = showVehicle ? item.licenseSerial : "";
+    if (!item.tcKimlikNo && !item.birthDate && !plateVal && !licenseVal) return null;
     return (
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {item.tcKimlikNo && (
@@ -999,10 +1012,10 @@ export function AdminPage() {
             </span>
           </button>
         )}
-        {item.plate && (
+        {plateVal && (
           <button
             type="button"
-            onClick={() => copyValue(`${item.id}-pl`, item.plate!)}
+            onClick={() => copyValue(`${item.id}-pl`, plateVal)}
             title="Plakayı kopyala"
             className="group flex flex-col items-start rounded-xl border border-violet-200 bg-violet-50/70 px-3 py-2 text-left transition-colors hover:border-violet-500"
           >
@@ -1015,14 +1028,14 @@ export function AdminPage() {
               )}
             </span>
             <span className="mt-0.5 font-mono text-xs font-extrabold text-violet-950">
-              {item.plate}
+              {plateVal}
             </span>
           </button>
         )}
-        {item.licenseSerial && (
+        {licenseVal && (
           <button
             type="button"
-            onClick={() => copyValue(`${item.id}-ls`, item.licenseSerial!)}
+            onClick={() => copyValue(`${item.id}-ls`, licenseVal)}
             title="Ruhsat seri no kopyala"
             className="group flex flex-col items-start rounded-xl border border-slate-200 bg-[#FAF9FC] px-3 py-2 text-left transition-colors hover:border-violet-400 hover:bg-violet-50/60"
           >
@@ -1035,7 +1048,7 @@ export function AdminPage() {
               )}
             </span>
             <span className="mt-0.5 font-mono text-xs font-extrabold text-[#120D1F]">
-              {item.licenseSerial}
+              {licenseVal}
             </span>
           </button>
         )}

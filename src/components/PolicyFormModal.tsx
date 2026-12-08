@@ -148,8 +148,8 @@ export function PolicyFormModal({ initial, onClose, onSaved }: PolicyFormModalPr
           tcKimlikNo: form.tcKimlikNo,
           birthDate: form.birthDate,
           city: form.city,
-          plate: form.plate,
-          licenseSerial: form.licenseSerial,
+          plate: isVehiclePolicy ? form.plate : "",
+          licenseSerial: isVehiclePolicy ? form.licenseSerial : "",
           branch: form.branch,
           insurer: resolvedInsurer,
           policyNumber: form.policyNumber,
@@ -175,10 +175,9 @@ export function PolicyFormModal({ initial, onClose, onSaved }: PolicyFormModalPr
   }
 
   const isVehiclePolicy =
-    form.branch === "Zorunlu Trafik" ||
-    form.branch === "Kasko Sigortası" ||
-    form.branch === "Tarım / TARSİM";
+    form.branch === "Zorunlu Trafik" || form.branch === "Kasko Sigortası";
   const isHomePolicy = form.branch === "Konut & DASK";
+  const isFarmPolicy = form.branch === "Tarım / TARSİM";
 
   const title =
     form.mode === "renew"
@@ -415,7 +414,7 @@ export function PolicyFormModal({ initial, onClose, onSaved }: PolicyFormModalPr
               <>
                 <div>
                   <label htmlFor="pol-plate" className="mb-1 block text-xs font-bold text-slate-700">
-                    {form.branch === "Tarım / TARSİM" ? "Plaka (Traktör / Araç varsa)" : "Plaka"}
+                    Plaka
                   </label>
                   <input
                     id="pol-plate"
@@ -450,7 +449,11 @@ export function PolicyFormModal({ initial, onClose, onSaved }: PolicyFormModalPr
 
           <div>
             <label htmlFor="pol-notes" className="mb-1 block text-xs font-bold text-slate-700">
-              {isHomePolicy ? "UAVT Adres Kodu / m² / Konut Notu" : "Poliçe / Müşteri Notu"}
+              {isHomePolicy
+                ? "UAVT Adres Kodu / m² / Konut Notu"
+                : isFarmPolicy
+                ? "Ürün / Ada-Parsel / ÇKS veya Hayvan Bilgisi"
+                : "Poliçe / Müşteri Notu"}
             </label>
             <textarea
               id="pol-notes"
@@ -460,6 +463,8 @@ export function PolicyFormModal({ initial, onClose, onSaved }: PolicyFormModalPr
               placeholder={
                 isHomePolicy
                   ? "Örn. UAVT Kodu, 135 m², 2018 yapımı, eşya teminatlı..."
+                  : isFarmPolicy
+                  ? "Örn. 50 dönüm buğday, Mucur / Kırşehir, dolu-don teminatlı..."
                   : "Örn. 6 taksit yapıldı, hasarsızlık %50, gelecek yıl ek teklif sorulacak..."
               }
               className="w-full rounded-xl border border-slate-300 bg-[#FAF9FC] p-3 text-sm text-[#120D1F] focus:border-violet-600 focus:bg-white"
