@@ -1124,7 +1124,7 @@ export function AdminPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-3">
             <Link to="/" aria-label="Hilal Kaya Sigorta Ana Sayfa" className="cursor-pointer">
-              <BrandLogo variant="dark" size="sm" showTagline={false} />
+              <BrandLogo variant="dark" size="sm" />
             </Link>
             <span className="hidden h-6 w-px bg-white/15 sm:block" />
             <span
