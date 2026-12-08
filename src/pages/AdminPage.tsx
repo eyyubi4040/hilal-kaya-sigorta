@@ -285,9 +285,16 @@ export function AdminPage() {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [policyModalDraft, setPolicyModalDraft] = useState<PolicyDraft | null>(null);
 
-  // Real-time notifications state
+  // Real-time notifications state (persisted sound preference + auto-synced browser permission)
   const [liveConnected, setLiveConnected] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem("hks_admin_sound");
+      return saved === null ? true : saved === "true";
+    } catch {
+      return true;
+    }
+  });
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(() =>
     typeof window !== "undefined" && "Notification" in window ? Notification.permission : "denied"
   );
@@ -297,6 +304,24 @@ export function AdminPage() {
 
   const soundEnabledRef = useRef(soundEnabled);
   soundEnabledRef.current = soundEnabled;
+
+  // Keep browser notification permission state live-synced
+  useEffect(() => {
+    if (typeof window === "undefined" || !("Notification" in window)) return;
+    setNotifPermission(Notification.permission);
+    let permStatus: PermissionStatus | null = null;
+    navigator.permissions
+      ?.query({ name: "notifications" as PermissionName })
+      .then((status) => {
+        permStatus = status;
+        const sync = () => setNotifPermission(Notification.permission);
+        status.addEventListener("change", sync);
+      })
+      .catch(() => {});
+    return () => {
+      if (permStatus) permStatus.onchange = null;
+    };
+  }, []);
 
   function copyValue(key: string, val: string) {
     navigator.clipboard?.writeText(val).catch(() => {});
@@ -461,6 +486,16 @@ export function AdminPage() {
       setPassword("");
       setAuthenticated(true);
       await loadAllData();
+      // Auto-prompt browser notification permission once on login if not yet decided
+      if (
+        typeof window !== "undefined" &&
+        "Notification" in window &&
+        Notification.permission === "default"
+      ) {
+        Notification.requestPermission()
+          .then((perm) => setNotifPermission(perm))
+          .catch(() => {});
+      }
     } catch {
       setLoginError("Sunucuya bağlanılamadı.");
     } finally {
@@ -1182,6 +1217,9 @@ export function AdminPage() {
               onClick={() => {
                 const next = !soundEnabled;
                 setSoundEnabled(next);
+                try {
+                  localStorage.setItem("hks_admin_sound", String(next));
+                } catch {}
                 if (next) playNotificationChime();
               }}
               aria-pressed={soundEnabled}
