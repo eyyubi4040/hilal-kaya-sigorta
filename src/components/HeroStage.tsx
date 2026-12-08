@@ -144,9 +144,44 @@ export function HeroStage() {
           Sadece Poliçe Değil,{" "}
           <span className="block sm:inline">
             Her An Yanınızda{" "}
-            <span className="font-serif-editorial bg-gradient-to-r from-[#E9D5FF] via-[#C084FC] to-[#9333EA] bg-clip-text font-normal italic tracking-normal text-transparent">
-              Sarsılmaz Güvence.
-            </span>
+            <motion.span
+              initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.85, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="relative inline-block"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-3 -inset-y-1 rounded-full bg-violet-500/20 blur-2xl"
+              />
+              <span className="font-serif-editorial hks-shimmer-text relative font-normal italic tracking-normal drop-shadow-[0_0_24px_rgba(168,85,247,0.38)]">
+                Sarsılmaz Güvence.
+              </span>
+              <motion.svg
+                aria-hidden="true"
+                viewBox="0 0 320 14"
+                fill="none"
+                className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full overflow-visible"
+                preserveAspectRatio="none"
+              >
+                <defs>
+                  <linearGradient id="hks-underline-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#A855F7" stopOpacity="0.15" />
+                    <stop offset="50%" stopColor="#E9D5FF" stopOpacity="0.95" />
+                    <stop offset="100%" stopColor="#9333EA" stopOpacity="0.2" />
+                  </linearGradient>
+                </defs>
+                <motion.path
+                  d="M4 10 C 86 2, 224 2, 316 9"
+                  stroke="url(#hks-underline-grad)"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 1.1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </motion.svg>
+            </motion.span>
           </span>
         </motion.h1>
 
